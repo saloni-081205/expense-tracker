@@ -44,7 +44,7 @@ const Login = () => {
 
     setLoading(true);
 
-    fetch("http://localhost/expense_tracker/backend/api/login.php", {
+    fetch("https://expense-tracker2026.infinityfreeapp.com/backend/api/login.php", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

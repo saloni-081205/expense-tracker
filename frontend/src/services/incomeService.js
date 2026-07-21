@@ -1,39 +1,20 @@
-const API_BASE_URL = "http://localhost/expense_tracker/backend/api/income";
+const API_BASE_URL = "https://expense-tracker2026.infinityfreeapp.com/backend/api/income";
 
-// Helper function to get user_id
-const getUserId = () => {
-    return localStorage.getItem('user_id');
-};
+const getUserId = () => localStorage.getItem('user_id');
 
-// Helper function to get headers
-const getHeaders = () => {
-    return {
-        'Content-Type': 'application/json'
-    };
-};
+const getHeaders = () => ({ 'Content-Type': 'application/json' });
 
-// Get all incomes with filters
 export const getIncomes = async (filters = {}) => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
+        if (!userId) return { status: 'error', message: 'Please login first' };
 
         let url = `${API_BASE_URL}/read.php?user_id=${userId}`;
         
-        if (filters.category_id) {
-            url += `&category_id=${filters.category_id}`;
-        }
-        if (filters.from_date) {
-            url += `&from_date=${filters.from_date}`;
-        }
-        if (filters.to_date) {
-            url += `&to_date=${filters.to_date}`;
-        }
-        if (filters.payment_method) {
-            url += `&payment_method=${filters.payment_method}`;
-        }
+        if (filters.category_id) url += `&category_id=${filters.category_id}`;
+        if (filters.from_date) url += `&from_date=${filters.from_date}`;
+        if (filters.to_date) url += `&to_date=${filters.to_date}`;
+        if (filters.payment_method) url += `&payment_method=${filters.payment_method}`;
 
         const response = await fetch(url, {
             method: 'GET',
@@ -46,13 +27,10 @@ export const getIncomes = async (filters = {}) => {
     }
 };
 
-// Create new income
 export const createIncome = async (incomeData) => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
+        if (!userId) return { status: 'error', message: 'Please login first' };
 
         const response = await fetch(`${API_BASE_URL}/create.php`, {
             method: 'POST',
@@ -69,13 +47,10 @@ export const createIncome = async (incomeData) => {
     }
 };
 
-// Update income
 export const updateIncome = async (incomeData) => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
+        if (!userId) return { status: 'error', message: 'Please login first' };
 
         const response = await fetch(`${API_BASE_URL}/update.php`, {
             method: 'PUT',
@@ -92,13 +67,10 @@ export const updateIncome = async (incomeData) => {
     }
 };
 
-// Delete income
 export const deleteIncome = async (income_id) => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
+        if (!userId) return { status: 'error', message: 'Please login first' };
 
         const response = await fetch(`${API_BASE_URL}/delete.php`, {
             method: 'DELETE',

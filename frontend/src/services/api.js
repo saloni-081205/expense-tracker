@@ -1,5 +1,5 @@
 // Simple API helper
-const API_BASE_URL = "http://localhost/expense_tracker/backend/api";
+const API_BASE_URL = "https://expense-tracker2026.infinityfreeapp.com/backend/api";
 
 const api = {
   // GET request

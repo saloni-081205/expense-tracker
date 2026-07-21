@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost/expense_tracker/backend/api/expense";
+const API_BASE_URL = "https://expense-tracker2026.infinityfreeapp.com/backend/api/expense";
 
 const getUserId = () => localStorage.getItem('user_id');
 
@@ -16,7 +16,10 @@ export const getExpenses = async (filters = {}) => {
         if (filters.to_date) url += `&to_date=${filters.to_date}`;
         if (filters.payment_method) url += `&payment_method=${filters.payment_method}`;
 
-        const response = await fetch(url, { method: 'GET', headers: getHeaders() });
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: getHeaders()
+        });
         return await response.json();
     } catch (error) {
         console.error('Error fetching expenses:', error);
@@ -48,7 +51,10 @@ export const createExpense = async (expenseData) => {
         const response = await fetch(`${API_BASE_URL}/create.php`, {
             method: 'POST',
             headers: getHeaders(),
-            body: JSON.stringify({ ...expenseData, user_id: userId })
+            body: JSON.stringify({
+                ...expenseData,
+                user_id: userId
+            })
         });
         return await response.json();
     } catch (error) {
@@ -65,7 +71,10 @@ export const updateExpense = async (expenseData) => {
         const response = await fetch(`${API_BASE_URL}/update.php`, {
             method: 'PUT',
             headers: getHeaders(),
-            body: JSON.stringify({ ...expenseData, user_id: userId })
+            body: JSON.stringify({
+                ...expenseData,
+                user_id: userId
+            })
         });
         return await response.json();
     } catch (error) {
@@ -82,7 +91,10 @@ export const deleteExpense = async (expense_id) => {
         const response = await fetch(`${API_BASE_URL}/delete.php`, {
             method: 'DELETE',
             headers: getHeaders(),
-            body: JSON.stringify({ expense_id, user_id: userId })
+            body: JSON.stringify({ 
+                expense_id,
+                user_id: userId 
+            })
         });
         return await response.json();
     } catch (error) {

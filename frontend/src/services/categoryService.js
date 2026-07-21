@@ -1,25 +1,14 @@
-const API_BASE_URL = "http://localhost/expense_tracker/backend/api/categories";
+const API_BASE_URL = "https://expense-tracker2026.infinityfreeapp.com/backend/api/categories";
 
-// Helper function to get user_id
-const getUserId = () => {
-    return localStorage.getItem('user_id');
-};
+const getUserId = () => localStorage.getItem('user_id');
 
-// Helper function to get headers
-const getHeaders = () => {
-    return {
-        'Content-Type': 'application/json'
-    };
-};
+const getHeaders = () => ({ 'Content-Type': 'application/json' });
 
-// Get all categories
 export const getCategories = async (type = '') => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
-        
+        if (!userId) return { status: 'error', message: 'Please login first' };
+
         const url = type ? 
             `${API_BASE_URL}/read.php?type=${type}&user_id=${userId}` : 
             `${API_BASE_URL}/read.php?user_id=${userId}`;
@@ -35,13 +24,10 @@ export const getCategories = async (type = '') => {
     }
 };
 
-// Create new category
 export const createCategory = async (categoryData) => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
+        if (!userId) return { status: 'error', message: 'Please login first' };
         
         const response = await fetch(`${API_BASE_URL}/create.php`, {
             method: 'POST',
@@ -58,13 +44,10 @@ export const createCategory = async (categoryData) => {
     }
 };
 
-// Update category
 export const updateCategory = async (categoryData) => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
+        if (!userId) return { status: 'error', message: 'Please login first' };
         
         const response = await fetch(`${API_BASE_URL}/update.php`, {
             method: 'PUT',
@@ -81,13 +64,10 @@ export const updateCategory = async (categoryData) => {
     }
 };
 
-// Delete category
 export const deleteCategory = async (category_id) => {
     try {
         const userId = getUserId();
-        if (!userId) {
-            return { status: 'error', message: 'Please login first' };
-        }
+        if (!userId) return { status: 'error', message: 'Please login first' };
         
         const response = await fetch(`${API_BASE_URL}/delete.php`, {
             method: 'DELETE',
