@@ -14,9 +14,6 @@ A comprehensive expense tracking application built with React, PHP, and MySQL. M
 - [API Endpoints](#api-endpoints)
 - [UI Screens](#ui-screens)
 - [Validation Rules](#validation-rules)
-- [Screenshots](#screenshots)
-- [Contributing](#contributing)
-- [License](#license)
 
 ## ✨ Features
 
@@ -251,8 +248,6 @@ npm run build
 - **Category**: Mandatory for income/expense
 - **Unique Email**: Email must be unique in the system
 
-## 📸 Screenshots
-
 ### Dashboard
 ```
 ----------------------------------------
@@ -272,13 +267,3 @@ Food        ₹8,000
 Shopping    ₹6,500
 Fuel        ₹2,300
 ```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-**⭐ Don't forget to star this repository if you found it helpful!**
