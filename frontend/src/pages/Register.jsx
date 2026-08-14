@@ -90,7 +90,7 @@ const Register = () => {
       return;
     }
     
-    fetch("https://expense-tracker2026.infinityfreeapp.com/backend/api/register.php", {
+    fetch("http://localhost/expense_tracker/backend/api/register.php", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

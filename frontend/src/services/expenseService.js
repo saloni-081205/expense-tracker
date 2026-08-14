@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://expense-tracker2026.infinityfreeapp.com/backend/api/expense";
+const API_BASE_URL = "http://localhost/expense_tracker/backend/api/expense";
 
 const getUserId = () => localStorage.getItem('user_id');
 
